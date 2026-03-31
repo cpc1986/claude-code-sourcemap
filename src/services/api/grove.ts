@@ -349,7 +349,7 @@ export async function checkGroveForNonInteractive(): Promise<void> {
     } else {
       // Grace period has ended - show error message and exit
       writeToStderr(
-        '\n[ACTION REQUIRED] An update to our Consumer Terms and Privacy Policy has taken effect on October 8, 2025. You must run `claude` to review the updated terms.\n\n',
+        '\n[ACTION REQUIRED] An update to our Consumer Terms and Privacy Policy has taken effect on October 8, 2025. You must run `glm-code` to review the updated terms.\n\n',
       )
       await gracefulShutdown(1)
     }

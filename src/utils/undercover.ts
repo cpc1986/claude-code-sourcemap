@@ -1,7 +1,7 @@
 /**
  * Undercover mode — safety utilities for contributing to public/open-source repos.
  *
- * When active, Claude Code adds safety instructions to commit/PR prompts and
+ * When active, GLM Code adds safety instructions to commit/PR prompts and
  * strips all attribution to avoid leaking internal model codenames, project
  * names, or other Anthropic-internal information. The model is not told what
  * model it is.
@@ -49,7 +49,7 @@ NEVER include in commit messages or PR descriptions:
 - Unreleased model version numbers (e.g., opus-4-7, sonnet-4-8)
 - Internal repo or project names (e.g., claude-cli-internal, anthropics/…)
 - Internal tooling, Slack channels, or short links (e.g., go/cc, #claude-code-…)
-- The phrase "Claude Code" or any mention that you are an AI
+- The phrase "GLM Code" or any mention that you are an AI
 - Any hint of what model or version you are
 - Co-Authored-By lines or any other attribution
 
@@ -62,10 +62,10 @@ GOOD:
 - "Refactor parser for better error messages"
 
 BAD (never write these):
-- "Fix bug found while testing with Claude Capybara"
+- "Fix bug found while testing with GLM Capybara"
 - "1-shotted by claude-opus-4-6"
-- "Generated with Claude Code"
-- "Co-Authored-By: Claude Opus 4.6 <…>"
+- "Generated with GLM Code"
+- "Co-Authored-By: GLM Opus 4.6 <…>"
 `
   }
   return ''
