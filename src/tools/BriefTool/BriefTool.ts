@@ -90,7 +90,7 @@ export function isBriefEntitled(): boolean {
   // would not eliminate the GB gate string from external builds.
   return feature('KAIROS') || feature('KAIROS_BRIEF')
     ? getKairosActive() ||
-        isEnvTruthy(process.env.CLAUDE_CODE_BRIEF) ||
+        isEnvTruthy(process.env.GLM_CODE_BRIEF || process.env.CLAUDE_CODE_BRIEF) ||
         getFeatureValue_CACHED_WITH_REFRESH(
           'tengu_kairos_brief',
           false,

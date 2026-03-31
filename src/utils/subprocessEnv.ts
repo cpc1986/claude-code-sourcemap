@@ -13,11 +13,15 @@ import { isEnvTruthy } from './envUtils.js'
  * expires when the workflow ends.
  */
 const GHA_SUBPROCESS_SCRUB = [
-  // Anthropic auth — claude re-reads these per-request, subprocesses don't need them
+  // Auth — claude re-reads these per-request, subprocesses don't need them
+  'GLM_API_KEY',
   'ANTHROPIC_API_KEY',
+  'GLM_CODE_OAUTH_TOKEN',
   'CLAUDE_CODE_OAUTH_TOKEN',
+  'GLM_AUTH_TOKEN',
   'ANTHROPIC_AUTH_TOKEN',
   'ANTHROPIC_FOUNDRY_API_KEY',
+  'GLM_CUSTOM_HEADERS',
   'ANTHROPIC_CUSTOM_HEADERS',
 
   // OTLP exporter headers — documented to carry Authorization=Bearer tokens
@@ -83,7 +87,7 @@ export function subprocessEnv(): NodeJS.ProcessEnv {
   // CCR containers.
   const proxyEnv = _getUpstreamProxyEnv?.() ?? {}
 
-  if (!isEnvTruthy(process.env.CLAUDE_CODE_SUBPROCESS_ENV_SCRUB)) {
+  if (!isEnvTruthy(process.env.GLM_CODE_SUBPROCESS_ENV_SCRUB || process.env.CLAUDE_CODE_SUBPROCESS_ENV_SCRUB)) {
     return Object.keys(proxyEnv).length > 0
       ? { ...process.env, ...proxyEnv }
       : process.env

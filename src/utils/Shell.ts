@@ -72,7 +72,7 @@ function isExecutable(shellPath: string): boolean {
  */
 export async function findSuitableShell(): Promise<string> {
   // Check for explicit shell override first
-  const shellOverride = process.env.CLAUDE_CODE_SHELL
+  const shellOverride = process.env.GLM_CODE_SHELL || process.env.CLAUDE_CODE_SHELL
   if (shellOverride) {
     // Validate it's a supported shell type
     const isSupported =
@@ -202,7 +202,7 @@ export async function exec(
 
   // Sandbox temp directory - use per-user directory name to prevent multi-user permission conflicts
   const sandboxTmpDir = posixJoin(
-    process.env.CLAUDE_CODE_TMPDIR || '/tmp',
+    process.env.GLM_CODE_TMPDIR || process.env.CLAUDE_CODE_TMPDIR || '/tmp',
     getClaudeTempDirName(),
   )
 

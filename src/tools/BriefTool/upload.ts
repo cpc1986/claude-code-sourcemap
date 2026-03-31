@@ -69,7 +69,7 @@ function debug(msg: string): void {
 function getBridgeBaseUrl(): string {
   return (
     getBridgeBaseUrlOverride() ??
-    process.env.ANTHROPIC_BASE_URL ??
+    process.env.GLM_BASE_URL || process.env.ANTHROPIC_BASE_URL ??
     getOauthConfig().BASE_API_URL
   )
 }

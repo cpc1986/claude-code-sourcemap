@@ -47,7 +47,7 @@ async function createWorkflowFile(
       /anthropic_api_key: \$\{\{ secrets\.ANTHROPIC_API_KEY \}\}/g,
       `claude_code_oauth_token: \${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}`,
     )
-  } else if (secretName !== 'ANTHROPIC_API_KEY') {
+  } else if (secretName !== 'GLM_API_KEY' && secretName !== 'ANTHROPIC_API_KEY') {
     // For other custom secret names, keep using anthropic_api_key parameter
     content = workflowContent.replace(
       /anthropic_api_key: \$\{\{ secrets\.ANTHROPIC_API_KEY \}\}/g,
@@ -127,7 +127,7 @@ export async function setupGitHubActions(
     logEvent('tengu_setup_github_actions_started', {
       skip_workflow: skipWorkflow,
       has_api_key: !!apiKeyOrOAuthToken,
-      using_default_secret_name: secretName === 'ANTHROPIC_API_KEY',
+      using_default_secret_name: secretName === 'GLM_API_KEY' || secretName === 'ANTHROPIC_API_KEY',
       selected_claude_workflow: selectedWorkflows.includes('claude'),
       selected_claude_review_workflow:
         selectedWorkflows.includes('claude-review'),
@@ -295,7 +295,7 @@ export async function setupGitHubActions(
       has_api_key: !!apiKeyOrOAuthToken,
       auth_type:
         authType as AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
-      using_default_secret_name: secretName === 'ANTHROPIC_API_KEY',
+      using_default_secret_name: secretName === 'GLM_API_KEY' || secretName === 'ANTHROPIC_API_KEY',
       selected_claude_workflow: selectedWorkflows.includes('claude'),
       selected_claude_review_workflow:
         selectedWorkflows.includes('claude-review'),

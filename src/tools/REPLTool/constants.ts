@@ -21,11 +21,11 @@ export const REPL_TOOL_NAME = 'REPL'
  * of the env the caller passes.
  */
 export function isReplModeEnabled(): boolean {
-  if (isEnvDefinedFalsy(process.env.CLAUDE_CODE_REPL)) return false
+  if (isEnvDefinedFalsy(process.env.GLM_CODE_REPL || process.env.CLAUDE_CODE_REPL)) return false
   if (isEnvTruthy(process.env.CLAUDE_REPL_MODE)) return true
   return (
     process.env.USER_TYPE === 'ant' &&
-    process.env.CLAUDE_CODE_ENTRYPOINT === 'cli'
+    (process.env.GLM_CODE_ENTRYPOINT || process.env.CLAUDE_CODE_ENTRYPOINT) === 'cli'
   )
 }
 

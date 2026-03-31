@@ -99,7 +99,7 @@ const HEARTBEAT_INTERVAL_MS = 30_000
 
 function isPersistentRetryEnabled(): boolean {
   return feature('UNATTENDED_RETRY')
-    ? isEnvTruthy(process.env.CLAUDE_CODE_UNATTENDED_RETRY)
+    ? isEnvTruthy(process.env.GLM_CODE_UNATTENDED_RETRY || process.env.CLAUDE_CODE_UNATTENDED_RETRY)
     : false
 }
 
@@ -710,7 +710,7 @@ function shouldRetry(error: APIError): boolean {
   // credentials. Bypass x-should-retry:false — the server assumes we'd retry
   // the same bad key, but our key is fine.
   if (
-    isEnvTruthy(process.env.CLAUDE_CODE_REMOTE) &&
+    isEnvTruthy(process.env.GLM_CODE_REMOTE || process.env.CLAUDE_CODE_REMOTE) &&
     (error.status === 401 || error.status === 403)
   ) {
     return true
@@ -787,8 +787,8 @@ function shouldRetry(error: APIError): boolean {
 }
 
 export function getDefaultMaxRetries(): number {
-  if (process.env.CLAUDE_CODE_MAX_RETRIES) {
-    return parseInt(process.env.CLAUDE_CODE_MAX_RETRIES, 10)
+  if (process.env.GLM_CODE_MAX_RETRIES || process.env.CLAUDE_CODE_MAX_RETRIES) {
+    return parseInt(process.env.GLM_CODE_MAX_RETRIES || process.env.CLAUDE_CODE_MAX_RETRIES, 10)
   }
   return DEFAULT_MAX_RETRIES
 }

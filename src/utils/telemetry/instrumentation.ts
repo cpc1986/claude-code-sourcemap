@@ -322,7 +322,7 @@ async function getOtlpTraceExporters() {
 }
 
 export function isTelemetryEnabled() {
-  return isEnvTruthy(process.env.CLAUDE_CODE_ENABLE_TELEMETRY)
+  return isEnvTruthy(process.env.GLM_CODE_ENABLE_TELEMETRY || process.env.CLAUDE_CODE_ENABLE_TELEMETRY)
 }
 
 function getBigQueryExportingReader() {
@@ -457,7 +457,7 @@ export async function initializeTelemetry() {
   // Add customer exporters (if enabled)
   const telemetryEnabled = isTelemetryEnabled()
   logForDebugging(
-    `[3P telemetry] isTelemetryEnabled=${telemetryEnabled} (CLAUDE_CODE_ENABLE_TELEMETRY=${process.env.CLAUDE_CODE_ENABLE_TELEMETRY})`,
+    `[3P telemetry] isTelemetryEnabled=${telemetryEnabled} (CLAUDE_CODE_ENABLE_TELEMETRY=${process.env.GLM_CODE_ENABLE_TELEMETRY || process.env.CLAUDE_CODE_ENABLE_TELEMETRY})`,
   )
   if (telemetryEnabled) {
     readers.push(...(await getOtlpReaders()))
@@ -526,7 +526,7 @@ export async function initializeTelemetry() {
     // Register shutdown for beta tracing
     const shutdownTelemetry = async () => {
       const timeoutMs = parseInt(
-        process.env.CLAUDE_CODE_OTEL_SHUTDOWN_TIMEOUT_MS || '2000',
+        process.env.GLM_CODE_OTEL_SHUTDOWN_TIMEOUT_MS || process.env.CLAUDE_CODE_OTEL_SHUTDOWN_TIMEOUT_MS || '2000',
       )
       try {
         endInteractionSpan()
@@ -653,7 +653,7 @@ export async function initializeTelemetry() {
   // Shutdown metrics and logs on exit (flushes and closes exporters)
   const shutdownTelemetry = async () => {
     const timeoutMs = parseInt(
-      process.env.CLAUDE_CODE_OTEL_SHUTDOWN_TIMEOUT_MS || '2000',
+      process.env.GLM_CODE_OTEL_SHUTDOWN_TIMEOUT_MS || process.env.CLAUDE_CODE_OTEL_SHUTDOWN_TIMEOUT_MS || '2000',
     )
 
     try {
@@ -711,7 +711,7 @@ export async function flushTelemetry(): Promise<void> {
   }
 
   const timeoutMs = parseInt(
-    process.env.CLAUDE_CODE_OTEL_FLUSH_TIMEOUT_MS || '5000',
+    process.env.GLM_CODE_OTEL_FLUSH_TIMEOUT_MS || process.env.CLAUDE_CODE_OTEL_FLUSH_TIMEOUT_MS || '5000',
   )
 
   try {

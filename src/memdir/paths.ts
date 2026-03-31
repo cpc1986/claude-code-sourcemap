@@ -28,7 +28,7 @@ import {
  *   5. Default: enabled
  */
 export function isAutoMemoryEnabled(): boolean {
-  const envVal = process.env.CLAUDE_CODE_DISABLE_AUTO_MEMORY
+  const envVal = process.env.GLM_CODE_DISABLE_AUTO_MEMORY || process.env.CLAUDE_CODE_DISABLE_AUTO_MEMORY
   if (isEnvTruthy(envVal)) {
     return false
   }
@@ -38,12 +38,12 @@ export function isAutoMemoryEnabled(): boolean {
   // --bare / SIMPLE: prompts.ts already drops the memory section from the
   // system prompt via its SIMPLE early-return; this gate stops the other half
   // (extractMemories turn-end fork, autoDream, /remember, /dream, team sync).
-  if (isEnvTruthy(process.env.CLAUDE_CODE_SIMPLE)) {
+  if (isEnvTruthy(process.env.GLM_CODE_SIMPLE || process.env.CLAUDE_CODE_SIMPLE)) {
     return false
   }
   if (
-    isEnvTruthy(process.env.CLAUDE_CODE_REMOTE) &&
-    !process.env.CLAUDE_CODE_REMOTE_MEMORY_DIR
+    isEnvTruthy(process.env.GLM_CODE_REMOTE || process.env.CLAUDE_CODE_REMOTE) &&
+    !process.env.GLM_CODE_REMOTE || process.env.CLAUDE_CODE_REMOTE_MEMORY_DIR
   ) {
     return false
   }
@@ -83,8 +83,8 @@ export function isExtractModeActive(): boolean {
  *   2. ~/.claude (default config home)
  */
 export function getMemoryBaseDir(): string {
-  if (process.env.CLAUDE_CODE_REMOTE_MEMORY_DIR) {
-    return process.env.CLAUDE_CODE_REMOTE_MEMORY_DIR
+  if (process.env.GLM_CODE_REMOTE || process.env.CLAUDE_CODE_REMOTE_MEMORY_DIR) {
+    return process.env.GLM_CODE_REMOTE || process.env.CLAUDE_CODE_REMOTE_MEMORY_DIR
   }
   return getClaudeConfigHomeDir()
 }

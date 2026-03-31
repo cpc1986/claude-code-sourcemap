@@ -62,7 +62,7 @@ export async function runFilePersistence(
     return null
   }
 
-  const sessionId = process.env.CLAUDE_CODE_REMOTE_SESSION_ID
+  const sessionId = process.env.GLM_CODE_REMOTE_SESSION_ID || process.env.CLAUDE_CODE_REMOTE_SESSION_ID
   if (!sessionId) {
     logError(
       new Error(
@@ -280,7 +280,7 @@ export function isFilePersistenceEnabled(): boolean {
     return (
       getEnvironmentKind() === 'byoc' &&
       !!getSessionIngressAuthToken() &&
-      !!process.env.CLAUDE_CODE_REMOTE_SESSION_ID
+      !!process.env.GLM_CODE_REMOTE_SESSION_ID || process.env.CLAUDE_CODE_REMOTE_SESSION_ID
     )
   }
   return false

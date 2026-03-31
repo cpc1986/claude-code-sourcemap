@@ -113,7 +113,7 @@ export class FirstPartyEventLoggingExporter implements LogRecordExporter {
     // Overridable via tengu_1p_event_batch_config.baseUrl.
     const baseUrl =
       options.baseUrl ||
-      (process.env.ANTHROPIC_BASE_URL === 'https://api-staging.anthropic.com'
+      ((process.env.GLM_BASE_URL || process.env.ANTHROPIC_BASE_URL) === 'https://api-staging.anthropic.com'
         ? 'https://api-staging.anthropic.com'
         : 'https://api.anthropic.com')
 

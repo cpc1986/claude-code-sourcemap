@@ -31,7 +31,8 @@ const ANTHROPIC_VERSION = '2023-06-01'
 // Falls back to public API for standalone usage
 function getDefaultApiBaseUrl(): string {
   return (
-    process.env.ANTHROPIC_BASE_URL ||
+    process.env.GLM_BASE_URL || process.env.ANTHROPIC_BASE_URL ||
+    process.env.GLM_CODE_API_BASE_URL ||
     process.env.CLAUDE_CODE_API_BASE_URL ||
     'https://api.anthropic.com'
   )

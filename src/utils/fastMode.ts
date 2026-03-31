@@ -36,7 +36,7 @@ import {
 import { createSignal } from './signal.js'
 
 export function isFastModeEnabled(): boolean {
-  return !isEnvTruthy(process.env.CLAUDE_CODE_DISABLE_FAST_MODE)
+  return !isEnvTruthy(process.env.GLM_CODE_DISABLE_FAST_MODE || process.env.CLAUDE_CODE_DISABLE_FAST_MODE)
 }
 
 export function isFastModeAvailable(): boolean {
@@ -125,7 +125,7 @@ export function getFastModeUnavailableReason(): string | null {
       // endpoint. We add CLAUDE_CODE_SKIP_FAST_MODE_NETWORK_ERRORS=1 to
       // bypass this check in the CC binary. This is OK since we have
       // another check in the API to error out when disabled by org.
-      if (isEnvTruthy(process.env.CLAUDE_CODE_SKIP_FAST_MODE_NETWORK_ERRORS)) {
+      if (isEnvTruthy(process.env.GLM_CODE_SKIP_FAST_MODE_NETWORK_ERRORS || process.env.CLAUDE_CODE_SKIP_FAST_MODE_NETWORK_ERRORS)) {
         return null
       }
     }

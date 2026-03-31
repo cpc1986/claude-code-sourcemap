@@ -252,7 +252,7 @@ export function buildAPIProviderProperties(): Property[] {
     });
   }
   if (apiProvider === 'firstParty') {
-    const anthropicBaseUrl = process.env.ANTHROPIC_BASE_URL;
+    const anthropicBaseUrl = process.env.GLM_BASE_URL || process.env.ANTHROPIC_BASE_URL;
     if (anthropicBaseUrl) {
       properties.push({
         label: 'Anthropic base URL',
@@ -336,16 +336,16 @@ export function buildAPIProviderProperties(): Property[] {
     });
   }
   if (mtlsConfig) {
-    if (mtlsConfig.cert && process.env.CLAUDE_CODE_CLIENT_CERT) {
+    if (mtlsConfig.cert && process.env.GLM_CODE_CLIENT_CERT || process.env.CLAUDE_CODE_CLIENT_CERT) {
       properties.push({
         label: 'mTLS client cert',
-        value: process.env.CLAUDE_CODE_CLIENT_CERT
+        value: process.env.GLM_CODE_CLIENT_CERT || process.env.CLAUDE_CODE_CLIENT_CERT
       });
     }
-    if (mtlsConfig.key && process.env.CLAUDE_CODE_CLIENT_KEY) {
+    if (mtlsConfig.key && process.env.GLM_CODE_CLIENT_KEY || process.env.CLAUDE_CODE_CLIENT_KEY) {
       properties.push({
         label: 'mTLS client key',
-        value: process.env.CLAUDE_CODE_CLIENT_KEY
+        value: process.env.GLM_CODE_CLIENT_KEY || process.env.CLAUDE_CODE_CLIENT_KEY
       });
     }
   }
