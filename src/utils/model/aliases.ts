@@ -15,8 +15,13 @@ export function isModelAlias(modelInput: string): modelInput is ModelAlias {
 
 /**
  * Bare model family aliases that act as wildcards in the availableModels allowlist.
- * When "opus" is in the allowlist, ANY opus model is allowed (opus 4.5, 4.6, etc.).
+ * When "opus" is in the allowlist, ANY opus-equivalent model is allowed.
  * When a specific model ID is in the allowlist, only that exact version is allowed.
+ *
+ * In GLM-Code, these map to:
+ * - sonnet -> glm-4-plus
+ * - opus -> glm-5.1-beta
+ * - haiku -> glm-4-flash
  */
 export const MODEL_FAMILY_ALIASES = ['sonnet', 'opus', 'haiku'] as const
 
