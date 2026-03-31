@@ -1,4 +1,4 @@
-import { isRemoteManagedSettingsEligible } from '../services/remoteManagedSettings/syncCache.js'
+// TODO: glm-code cleanup - removed remoteManagedSettings/syncCache import
 import { clearCACertsCache } from './caCerts.js'
 import { getGlobalConfig } from './config.js'
 import { isEnvTruthy } from './envUtils.js'
@@ -154,7 +154,7 @@ export function applySafeConfigEnvironmentVariables(): void {
   // getSettingsForSource('policySettings') below consults the remote cache,
   // which guards on this. The two-phase structure makes the ordering
   // dependency visible: non-policy env → eligibility → policy env.
-  isRemoteManagedSettingsEligible()
+  // TODO: glm-code cleanup - removed isRemoteManagedSettingsEligible() call
 
   Object.assign(
     process.env,

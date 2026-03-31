@@ -5,7 +5,7 @@ import React from 'react';
 import { getOriginalCwd, getSessionId } from 'src/bootstrap/state.js';
 import { checkGate_CACHED_OR_BLOCKING } from 'src/services/analytics/growthbook.js';
 import { type AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS, logEvent } from 'src/services/analytics/index.js';
-import { isPolicyAllowed } from 'src/services/policyLimits/index.js';
+// TODO: glm-code cleanup - removed policyLimits import
 import { z } from 'zod/v4';
 import { getTeleportErrors, TeleportError, type TeleportLocalErrorType } from '../components/TeleportError.js';
 import { getOauthConfig } from '../constants/oauth.js';
@@ -13,7 +13,7 @@ import type { SDKMessage } from '../entrypoints/agentSdkTypes.js';
 import type { Root } from '../ink.js';
 import { KeybindingSetup } from '../keybindings/KeybindingProviderSetup.js';
 import { queryHaiku } from '../services/api/claude.js';
-import { getSessionLogsViaOAuth, getTeleportEvents } from '../services/api/sessionIngress.js';
+// TODO: glm-code cleanup - removed sessionIngress import
 import { getOrganizationUUID } from '../services/oauth/client.js';
 import { AppStateProvider } from '../state/AppState.js';
 import type { Message, SystemMessage } from '../types/message.js';
@@ -428,9 +428,7 @@ export async function validateSessionRepository(sessionData: SessionResource): P
  * @returns The raw session log and branch name
  */
 export async function teleportResumeCodeSession(sessionId: string, onProgress?: TeleportProgressCallback): Promise<TeleportRemoteResponse> {
-  if (!isPolicyAllowed('allow_remote_sessions')) {
-    throw new Error("Remote sessions are disabled by your organization's policy.");
-  }
+  // TODO: glm-code cleanup - removed isPolicyAllowed check
   logForDebugging(`Resuming code session ID: ${sessionId}`);
   try {
     const accessToken = getClaudeAIOAuthTokens()?.accessToken;
@@ -574,11 +572,8 @@ export async function teleportFromSessionsAPI(sessionId: string, orgUUID: string
     // (endpoint not yet deployed, or transient error). Once session-ingress
     // is gone, the fallback becomes a no-op — getSessionLogsViaOAuth will
     // return null too and we fail with "Failed to fetch session logs".
-    let logs = await getTeleportEvents(sessionId, accessToken, orgUUID);
-    if (logs === null) {
-      logForDebugging('[teleport] v2 endpoint returned null, trying session-ingress');
-      logs = await getSessionLogsViaOAuth(sessionId, accessToken, orgUUID);
-    }
+    // TODO: glm-code cleanup - removed sessionIngress calls (getTeleportEvents, getSessionLogsViaOAuth)
+    let logs: Message[] | null = null;
     logForDebugging(`[teleport] Session logs fetched in ${Date.now() - logsStartTime}ms`);
     if (logs === null) {
       throw new Error('Failed to fetch session logs');

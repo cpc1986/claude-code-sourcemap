@@ -3,8 +3,8 @@ import * as React from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNotifications } from 'src/context/notifications.js';
 import { Text } from 'src/ink.js';
-import { getRateLimitWarning, getUsingOverageText } from 'src/services/claudeAiLimits.js';
-import { useClaudeAiLimits } from 'src/services/claudeAiLimitsHook.js';
+// TODO: glm-code cleanup - removed claudeAiLimits import
+// TODO: glm-code cleanup - removed claudeAiLimitsHook import
 import { getSubscriptionType } from 'src/utils/auth.js';
 import { hasClaudeAiBillingAccess } from 'src/utils/billing.js';
 import { getIsRemoteMode } from '../../bootstrap/state.js';
@@ -13,10 +13,10 @@ export function useRateLimitWarningNotification(model) {
   const {
     addNotification
   } = useNotifications();
-  const claudeAiLimits = useClaudeAiLimits();
+  const claudeAiLimits = { isUsingOverage: false, status: 'allowed' } as any; // TODO: glm-code cleanup - stubbed useClaudeAiLimits
   let t0;
   if ($[0] !== claudeAiLimits || $[1] !== model) {
-    t0 = getRateLimitWarning(claudeAiLimits, model);
+    t0 = null; // TODO: glm-code cleanup - was getRateLimitWarning
     $[0] = claudeAiLimits;
     $[1] = model;
     $[2] = t0;
@@ -26,7 +26,7 @@ export function useRateLimitWarningNotification(model) {
   const rateLimitWarning = t0;
   let t1;
   if ($[3] !== claudeAiLimits) {
-    t1 = getUsingOverageText(claudeAiLimits);
+    t1 = null; // TODO: glm-code cleanup - was getUsingOverageText
     $[3] = claudeAiLimits;
     $[4] = t1;
   } else {

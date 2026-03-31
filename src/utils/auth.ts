@@ -15,10 +15,7 @@ import {
   getIsNonInteractiveSession,
   preferThirdPartyAuthentication,
 } from '../bootstrap/state.js'
-import {
-  getMockSubscriptionType,
-  shouldUseMockSubscription,
-} from '../services/mockRateLimits.js'
+// TODO: glm-code cleanup - removed mockRateLimits import
 import {
   isOAuthTokenExpired,
   refreshOAuthToken,
@@ -1660,10 +1657,7 @@ export function hasOpusAccess(): boolean {
 }
 
 export function getSubscriptionType(): SubscriptionType | null {
-  // Check for mock subscription type first (ANT-only testing)
-  if (shouldUseMockSubscription()) {
-    return getMockSubscriptionType()
-  }
+  // TODO: glm-code cleanup - removed mock subscription type check
 
   if (!isAnthropicAuthEnabled()) {
     return null

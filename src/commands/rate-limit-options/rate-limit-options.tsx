@@ -5,7 +5,7 @@ import { type OptionWithDescription, Select } from '../../components/CustomSelec
 import { Dialog } from '../../components/design-system/Dialog.js';
 import { getFeatureValue_CACHED_MAY_BE_STALE } from '../../services/analytics/growthbook.js';
 import { logEvent } from '../../services/analytics/index.js';
-import { useClaudeAiLimits } from '../../services/claudeAiLimitsHook.js';
+// TODO: glm-code cleanup - removed claudeAiLimitsHook import
 import type { ToolUseContext } from '../../Tool.js';
 import type { LocalJSXCommandOnDone } from '../../types/command.js';
 import { getOauthAccountInfo, getRateLimitTier, getSubscriptionType } from '../../utils/auth.js';
@@ -28,7 +28,7 @@ function RateLimitOptionsMenu(t0) {
     context
   } = t0;
   const [subCommandJSX, setSubCommandJSX] = useState(null);
-  const claudeAiLimits = useClaudeAiLimits();
+  const claudeAiLimits = { overageDisabledReason: null, overageStatus: null, isUsingOverage: false } as any; // TODO: glm-code cleanup - stubbed useClaudeAiLimits
   let t1;
   if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
     t1 = getSubscriptionType();

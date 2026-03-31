@@ -2,7 +2,7 @@ import { c as _c } from "react/compiler-runtime";
 import type { TextBlockParam } from '@anthropic-ai/sdk/resources/index.mjs';
 import React, { useContext } from 'react';
 import { ERROR_MESSAGE_USER_ABORT } from 'src/services/compact/compact.js';
-import { isRateLimitErrorMessage } from 'src/services/rateLimitMessages.js';
+// TODO: glm-code cleanup - removed rateLimitMessages import
 import { BLACK_CIRCLE } from '../../constants/figures.js';
 import { Box, NoSelect, Text } from '../../ink.js';
 import { API_ERROR_MESSAGE_PREFIX, API_TIMEOUT_ERROR_MESSAGE, CREDIT_BALANCE_TOO_LOW_ERROR_MESSAGE, CUSTOM_OFF_SWITCH_MESSAGE, INVALID_API_KEY_ERROR_MESSAGE, INVALID_API_KEY_ERROR_MESSAGE_EXTERNAL, ORG_DISABLED_ERROR_MESSAGE_ENV_KEY, ORG_DISABLED_ERROR_MESSAGE_ENV_KEY_WITH_OAUTH, PROMPT_TOO_LONG_ERROR_MESSAGE, startsWithApiErrorPrefix, TOKEN_REVOKED_ERROR_MESSAGE } from '../../services/api/errors.js';
@@ -60,7 +60,7 @@ export function AssistantTextMessage(t0) {
   if (isEmptyMessageText(text)) {
     return null;
   }
-  if (isRateLimitErrorMessage(text)) {
+  if (false) { // TODO: glm-code cleanup - was isRateLimitErrorMessage(text)
     let t2;
     if ($[0] !== onOpenRateLimitOptions || $[1] !== text) {
       t2 = <RateLimitMessage text={text} onOpenRateLimitOptions={onOpenRateLimitOptions} />;

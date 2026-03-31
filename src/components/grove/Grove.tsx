@@ -2,7 +2,14 @@ import { c as _c } from "react/compiler-runtime";
 import React, { useEffect, useState } from 'react';
 import { type AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS, logEvent } from 'src/services/analytics/index.js';
 import { Box, Link, Text, useInput } from '../../ink.js';
-import { type AccountSettings, calculateShouldShowGrove, type GroveConfig, getGroveNoticeConfig, getGroveSettings, markGroveNoticeViewed, updateGroveSettings } from '../../services/api/grove.js';
+// TODO: glm-code cleanup - removed grove import
+const getGroveSettings = () => Promise.resolve(null as any)
+const getGroveNoticeConfig = () => Promise.resolve(null as any)
+const calculateShouldShowGrove = (..._args: any[]) => false as any
+const markGroveNoticeViewed = () => {}
+const updateGroveSettings = (..._args: any[]) => Promise.resolve()
+type AccountSettings = any
+type GroveConfig = any
 import { Select } from '../CustomSelect/index.js';
 import { Byline } from '../design-system/Byline.js';
 import { Dialog } from '../design-system/Dialog.js';

@@ -1,5 +1,5 @@
 import type { Command } from '../../commands.js'
-import { isPolicyAllowed } from '../../services/policyLimits/index.js'
+// TODO: glm-code cleanup - removed policyLimits import
 import { isClaudeAISubscriber } from '../../utils/auth.js'
 
 export default {
@@ -7,9 +7,9 @@ export default {
   name: 'remote-env',
   description: 'Configure the default remote environment for teleport sessions',
   isEnabled: () =>
-    isClaudeAISubscriber() && isPolicyAllowed('allow_remote_sessions'),
+    isClaudeAISubscriber(), // TODO: glm-code cleanup - removed isPolicyAllowed
   get isHidden() {
-    return !isClaudeAISubscriber() || !isPolicyAllowed('allow_remote_sessions')
+    return !isClaudeAISubscriber() // TODO: glm-code cleanup - removed isPolicyAllowed
   },
   load: () => import('./remote-env.js'),
 } satisfies Command

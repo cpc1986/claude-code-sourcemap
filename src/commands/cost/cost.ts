@@ -1,5 +1,5 @@
 import { formatTotalCost } from '../../cost-tracker.js'
-import { currentLimits } from '../../services/claudeAiLimits.js'
+// TODO: glm-code cleanup - removed claudeAiLimits import
 import type { LocalCommandCall } from '../../types/command.js'
 import { isClaudeAISubscriber } from '../../utils/auth.js'
 
@@ -7,7 +7,7 @@ export const call: LocalCommandCall = async () => {
   if (isClaudeAISubscriber()) {
     let value: string
 
-    if (currentLimits.isUsingOverage) {
+    if (false) { // TODO: glm-code cleanup - removed currentLimits.isUsingOverage
       value =
         'You are currently using your overages to power your Claude Code usage. We will automatically switch you back to your subscription rate limits when they reset'
     } else {
