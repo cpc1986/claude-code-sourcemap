@@ -1,43 +1,14 @@
-import type { PermissionUpdate } from '../utils/permissions/PermissionUpdateSchema.js'
+// [glm-code] Bridge permission callbacks stub
 
-type BridgePermissionResponse = {
-  behavior: 'allow' | 'deny'
-  updatedInput?: Record<string, unknown>
-  updatedPermissions?: PermissionUpdate[]
-  message?: string
+export interface BridgePermissionCallbacks {
+  onPermissionResponse?: (response: unknown) => void
 }
 
-type BridgePermissionCallbacks = {
-  sendRequest(
-    requestId: string,
-    toolName: string,
-    input: Record<string, unknown>,
-    toolUseId: string,
-    description: string,
-    permissionSuggestions?: PermissionUpdate[],
-    blockedPath?: string,
-  ): void
-  sendResponse(requestId: string, response: BridgePermissionResponse): void
-  /** Cancel a pending control_request so the web app can dismiss its prompt. */
-  cancelRequest(requestId: string): void
-  onResponse(
-    requestId: string,
-    handler: (response: BridgePermissionResponse) => void,
-  ): () => void // returns unsubscribe
+export interface BridgePermissionResponse {
+  approved: boolean
+  requestId: string
 }
 
-/** Type predicate for validating a parsed control_response payload
- *  as a BridgePermissionResponse. Checks the required `behavior`
- *  discriminant rather than using an unsafe `as` cast. */
-function isBridgePermissionResponse(
-  value: unknown,
-): value is BridgePermissionResponse {
-  if (!value || typeof value !== 'object') return false
-  return (
-    'behavior' in value &&
-    (value.behavior === 'allow' || value.behavior === 'deny')
-  )
+export function isBridgePermissionResponse(_value: unknown): _value is BridgePermissionResponse {
+  return false
 }
-
-export { isBridgePermissionResponse }
-export type { BridgePermissionCallbacks, BridgePermissionResponse }
