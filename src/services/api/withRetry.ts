@@ -40,10 +40,7 @@ import {
   type AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS,
   logEvent,
 } from '../analytics/index.js'
-import {
-  checkMockRateLimitError,
-  isMockRateLimitError,
-} from '../rateLimitMocking.js'
+// TODO: glm-code cleanup - removed rateLimitMocking import
 import { REPEATED_529_ERROR_MESSAGE } from './errors.js'
 import { extractConnectionErrorDetails } from './errorUtils.js'
 
@@ -200,13 +197,7 @@ export async function* withRetry<T>(
     try {
       // Check for mock rate limits (used by /mock-limits command for Ant employees)
       if (process.env.USER_TYPE === 'ant') {
-        const mockError = checkMockRateLimitError(
-          retryContext.model,
-          wasFastModeActive,
-        )
-        if (mockError) {
-          throw mockError
-        }
+        // TODO: glm-code cleanup - removed checkMockRateLimitError
       }
 
       // Get a fresh client instance on first attempt or after authentication errors
@@ -694,10 +685,7 @@ function handleGcpCredentialError(error: unknown): boolean {
 }
 
 function shouldRetry(error: APIError): boolean {
-  // Never retry mock errors - they're from /mock-limits command for testing
-  if (isMockRateLimitError(error)) {
-    return false
-  }
+  // TODO: glm-code cleanup - removed isMockRateLimitError check
 
   // Persistent mode: 429/529 always retryable, bypass subscriber gates and
   // x-should-retry header.

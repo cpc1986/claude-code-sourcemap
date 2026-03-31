@@ -11,7 +11,7 @@ import type {
   SDKMessage,
   SDKRateLimitInfo,
 } from 'src/entrypoints/agentSdkTypes.js'
-import type { ClaudeAILimits } from 'src/services/claudeAiLimits.js'
+// TODO: glm-code cleanup - removed ClaudeAILimits type import
 import { EXIT_PLAN_MODE_V2_TOOL_NAME } from 'src/tools/ExitPlanModeTool/constants.js'
 import type {
   AssistantMessage,
@@ -219,7 +219,7 @@ export function localCommandOutputToSDKAssistantMessage(
  * stripping internal-only fields like unifiedRateLimitFallbackAvailable.
  */
 export function toSDKRateLimitInfo(
-  limits: ClaudeAILimits | undefined,
+  limits: any, // TODO: glm-code cleanup - was ClaudeAILimits
 ): SDKRateLimitInfo | undefined {
   if (!limits) {
     return undefined

@@ -148,15 +148,7 @@ async function main(): Promise<void> {
       exitWithError(versionError);
     }
 
-    // Bridge is a remote control feature - check policy limits
-    const {
-      waitForPolicyLimitsToLoad,
-      isPolicyAllowed
-    } = await import('../services/policyLimits/index.js');
-    await waitForPolicyLimitsToLoad();
-    if (!isPolicyAllowed('allow_remote_control')) {
-      exitWithError("Error: Remote Control is disabled by your organization's policy.");
-    }
+    // TODO: glm-code cleanup - removed policyLimits check for bridge
     await bridgeMain(args.slice(1));
     return;
   }

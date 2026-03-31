@@ -8,7 +8,10 @@ import { setClipboard } from '../../ink/termio/osc.js';
 import { Box, Link, Text, useInput } from '../../ink.js';
 import { useKeybinding } from '../../keybindings/useKeybinding.js';
 import { logEvent } from '../../services/analytics/index.js';
-import { fetchReferralRedemptions, formatCreditAmount, getCachedOrFetchPassesEligibility } from '../../services/api/referral.js';
+// TODO: glm-code cleanup - removed referral import
+const fetchReferralRedemptions = (..._args: any[]) => Promise.resolve(null as any)
+const formatCreditAmount = (_arg: any) => '' as any
+const getCachedOrFetchPassesEligibility = (..._args: any[]) => Promise.resolve({ eligible: false, hasCache: false }) as any
 import type { ReferralRedemptionsResponse, ReferrerRewardInfo } from '../../services/oauth/types.js';
 import { count } from '../../utils/array.js';
 import { logError } from '../../utils/log.js';

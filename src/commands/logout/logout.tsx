@@ -2,10 +2,10 @@ import * as React from 'react';
 import { clearTrustedDeviceTokenCache } from '../../bridge/trustedDevice.js';
 import { Text } from '../../ink.js';
 import { refreshGrowthBookAfterAuthChange } from '../../services/analytics/growthbook.js';
-import { getGroveNoticeConfig, getGroveSettings } from '../../services/api/grove.js';
-import { clearPolicyLimitsCache } from '../../services/policyLimits/index.js';
+// TODO: glm-code cleanup - removed grove import
+// TODO: glm-code cleanup - removed policyLimits import
 // flushTelemetry is loaded lazily to avoid pulling in ~1.1MB of OpenTelemetry at startup
-import { clearRemoteManagedSettingsCache } from '../../services/remoteManagedSettings/index.js';
+// TODO: glm-code cleanup - removed remoteManagedSettings import
 import { getClaudeAIOAuthTokens, removeApiKey } from '../../utils/auth.js';
 import { clearBetasCaches } from '../../utils/betas.js';
 import { saveGlobalConfig } from '../../utils/config.js';
@@ -59,15 +59,9 @@ export async function clearAuthRelatedCaches(): Promise<void> {
   resetUserCache();
   refreshGrowthBookAfterAuthChange();
 
-  // Clear Grove config cache
-  getGroveNoticeConfig.cache?.clear?.();
-  getGroveSettings.cache?.clear?.();
-
-  // Clear remotely managed settings cache
-  await clearRemoteManagedSettingsCache();
-
-  // Clear policy limits cache
-  await clearPolicyLimitsCache();
+  // TODO: glm-code cleanup - removed Grove cache clear
+  // TODO: glm-code cleanup - removed clearRemoteManagedSettingsCache call
+  // TODO: glm-code cleanup - removed clearPolicyLimitsCache call
 }
 export async function call(): Promise<React.ReactNode> {
   await performLogout({

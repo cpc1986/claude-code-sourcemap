@@ -94,11 +94,7 @@ import {
 } from '../../utils/systemPromptType.js'
 import { tokenCountFromLastAPIResponse } from '../../utils/tokens.js'
 import { getDynamicConfig_BLOCKS_ON_INIT } from '../analytics/growthbook.js'
-import {
-  currentLimits,
-  extractQuotaStatusFromError,
-  extractQuotaStatusFromHeaders,
-} from '../claudeAiLimits.js'
+// TODO: glm-code cleanup - removed claudeAiLimits import (currentLimits, extractQuotaStatusFromError, extractQuotaStatusFromHeaders)
 import { getAPIContextManagement } from '../compact/apiMicrocompact.js'
 
 /* eslint-disable @typescript-eslint/no-require-imports */
@@ -407,7 +403,7 @@ function should1hCacheTTL(querySource?: QuerySource): boolean {
   if (userEligible === null) {
     userEligible =
       process.env.USER_TYPE === 'ant' ||
-      (isClaudeAISubscriber() && !currentLimits.isUsingOverage)
+      (isClaudeAISubscriber() /* TODO: glm-code cleanup - removed currentLimits.isUsingOverage check */)
     setPromptCache1hEligible(userEligible)
   }
   if (!userEligible) return false
@@ -1478,7 +1474,7 @@ async function* queryModel(
       globalCacheStrategy,
       betas,
       autoModeActive: afkHeaderLatched,
-      isUsingOverage: currentLimits.isUsingOverage ?? false,
+      isUsingOverage: false, // TODO: glm-code cleanup - removed currentLimits.isUsingOverage
       cachedMCEnabled: cacheEditingHeaderLatched,
       effortValue: effort,
       extraBodyParams: getExtraBodyParams(),
@@ -2397,7 +2393,7 @@ async function* queryModel(
       // eslint-disable-next-line eslint-plugin-n/no-unsupported-features/node-builtins
       const resp = streamResponse as unknown as Response | undefined
       if (resp) {
-        extractQuotaStatusFromHeaders(resp.headers)
+        // TODO: glm-code cleanup - removed extractQuotaStatusFromHeaders call
         // Store headers for gateway detection
         responseHeaders = resp.headers
       }
@@ -2707,7 +2703,7 @@ async function* queryModel(
         }
 
         if (error instanceof APIError) {
-          extractQuotaStatusFromError(error)
+          // TODO: glm-code cleanup - removed extractQuotaStatusFromError call
         }
 
         const requestId =

@@ -3,10 +3,10 @@ import * as React from 'react';
 import { useState } from 'react';
 import { Text } from '../../ink.js';
 import { logEvent } from '../../services/analytics/index.js';
-import { checkCachedPassesEligibility, formatCreditAmount, getCachedReferrerReward, getCachedRemainingPasses } from '../../services/api/referral.js';
+// TODO: glm-code cleanup - removed referral import
 import { getGlobalConfig, saveGlobalConfig } from '../../utils/config.js';
 function resetIfPassesRefreshed(): void {
-  const remaining = getCachedRemainingPasses();
+  const remaining = 0; // TODO: glm-code cleanup - was getCachedRemainingPasses()
   if (remaining == null || remaining <= 0) return;
   const config = getGlobalConfig();
   const lastSeen = config.passesLastSeenRemaining ?? 0;
@@ -20,10 +20,7 @@ function resetIfPassesRefreshed(): void {
   }
 }
 function shouldShowGuestPassesUpsell(): boolean {
-  const {
-    eligible,
-    hasCache
-  } = checkCachedPassesEligibility();
+  const { eligible: false, hasCache: false } = { eligible: false, hasCache: false }; // TODO: glm-code cleanup - was checkCachedPassesEligibility()
   // Only show if eligible and cache exists (don't block on fetch)
   if (!eligible || !hasCache) return false;
   // Reset upsell counters if passes were refreshed (covers both campaign change and pass refresh)
@@ -59,8 +56,8 @@ export function GuestPassesUpsell() {
   const $ = _c(1);
   let t0;
   if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
-    const reward = getCachedReferrerReward();
-    t0 = <Text dimColor={true}><Text color="claude">[✻]</Text> <Text color="claude">[✻]</Text>{" "}<Text color="claude">[✻]</Text> ·{" "}{reward ? `Share Claude Code and earn ${formatCreditAmount(reward)} of extra usage · /passes` : "3 guest passes at /passes"}</Text>;
+    const reward = null; // TODO: glm-code cleanup - was getCachedReferrerReward()
+    t0 = <Text dimColor={true}><Text color="claude">[✻]</Text> <Text color="claude">[✻]</Text>{" "}<Text color="claude">[✻]</Text> ·{" "}3 guest passes at /passes</Text>; // TODO: glm-code cleanup - removed formatCreditAmount
     $[0] = t0;
   } else {
     t0 = $[0];

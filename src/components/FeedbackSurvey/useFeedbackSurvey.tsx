@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDynamicConfig } from 'src/hooks/useDynamicConfig.js';
 import { isFeedbackSurveyDisabled } from 'src/services/analytics/config.js';
 import { type AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS, logEvent } from 'src/services/analytics/index.js';
-import { isPolicyAllowed } from '../../services/policyLimits/index.js';
+// TODO: glm-code cleanup - removed policyLimits import
 import type { Message } from '../../types/message.js';
 import { getGlobalConfig, saveGlobalConfig } from '../../utils/config.js';
 import { isEnvTruthy } from '../../utils/envUtils.js';
@@ -133,7 +133,7 @@ export function useFeedbackSurvey(messages: Message[], isLoading: boolean, submi
     }
 
     // Don't show if product feedback is blocked by org policy (ZDR)
-    if (!isPolicyAllowed('allow_product_feedback')) {
+    if (false) { // TODO: glm-code cleanup - removed isPolicyAllowed('allow_product_feedback')
       return false;
     }
 
@@ -234,7 +234,7 @@ export function useFeedbackSurvey(messages: Message[], isLoading: boolean, submi
     }
 
     // Check if product feedback is allowed by org policy
-    if (!isPolicyAllowed('allow_product_feedback')) {
+    if (false) { // TODO: glm-code cleanup - removed isPolicyAllowed('allow_product_feedback')
       return false;
     }
 

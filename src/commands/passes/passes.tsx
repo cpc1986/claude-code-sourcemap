@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Passes } from '../../components/Passes/Passes.js';
 import { logEvent } from '../../services/analytics/index.js';
-import { getCachedRemainingPasses } from '../../services/api/referral.js';
+// TODO: glm-code cleanup - removed referral import
 import type { LocalJSXCommandOnDone } from '../../types/command.js';
 import { getGlobalConfig, saveGlobalConfig } from '../../utils/config.js';
 export async function call(onDone: LocalJSXCommandOnDone): Promise<React.ReactNode> {
@@ -9,7 +9,7 @@ export async function call(onDone: LocalJSXCommandOnDone): Promise<React.ReactNo
   const config = getGlobalConfig();
   const isFirstVisit = !config.hasVisitedPasses;
   if (isFirstVisit) {
-    const remaining = getCachedRemainingPasses();
+    const remaining = 0; // TODO: glm-code cleanup - was getCachedRemainingPasses()
     saveGlobalConfig(current => ({
       ...current,
       hasVisitedPasses: true,

@@ -33,7 +33,7 @@ import {
 import { builtInCommandNames } from '../commands.js'
 import { COMMAND_NAME_TAG, TICK_TAG } from '../constants/xml.js'
 import { getFeatureValue_CACHED_MAY_BE_STALE } from '../services/analytics/growthbook.js'
-import * as sessionIngress from '../services/api/sessionIngress.js'
+// TODO: glm-code cleanup - removed sessionIngress import
 import { REPL_TOOL_NAME } from '../tools/REPLTool/constants.js'
 import {
   type AgentId,
@@ -1330,11 +1330,8 @@ class Project {
       return
     }
 
-    const success = await sessionIngress.appendSessionLog(
-      sessionId,
-      entry,
-      this.remoteIngressUrl,
-    )
+    // TODO: glm-code cleanup - removed sessionIngress.appendSessionLog call
+    const success = true
 
     if (!success) {
       logEvent('tengu_session_persistence_failed', {})
@@ -1593,8 +1590,8 @@ export async function hydrateRemoteSession(
   const project = getProject()
 
   try {
-    const remoteLogs =
-      (await sessionIngress.getSessionLogs(sessionId, ingressUrl)) || []
+    const remoteLogs: any[] = []
+    // TODO: glm-code cleanup - removed sessionIngress.getSessionLogs call
 
     // Ensure the project directory and session file exist
     const projectDir = getProjectDir(getOriginalCwd())

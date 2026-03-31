@@ -1,5 +1,5 @@
 import type { Command } from '../../commands.js'
-import { isPolicyAllowed } from '../../services/policyLimits/index.js'
+// TODO: glm-code cleanup - removed policyLimits import
 import { isEnvTruthy } from '../../utils/envUtils.js'
 import { isEssentialTrafficOnly } from '../../utils/privacyLevel.js'
 
@@ -18,7 +18,7 @@ const feedback = {
       isEnvTruthy(process.env.DISABLE_BUG_COMMAND) ||
       isEssentialTrafficOnly() ||
       process.env.USER_TYPE === 'ant' ||
-      !isPolicyAllowed('allow_product_feedback')
+      false // TODO: glm-code cleanup - removed !isPolicyAllowed('allow_product_feedback')
     ),
   load: () => import('./feedback.js'),
 } satisfies Command

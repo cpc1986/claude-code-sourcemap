@@ -1,4 +1,4 @@
-import type { OverageDisabledReason } from 'src/services/claudeAiLimits.js'
+// TODO: glm-code cleanup - removed OverageDisabledReason type import (was from claudeAiLimits)
 import { isClaudeAISubscriber } from '../auth.js'
 import { getGlobalConfig } from '../config.js'
 import { is1mContextDisabled } from '../context.js'
@@ -19,7 +19,7 @@ function isExtraUsageEnabled(): boolean {
     return true
   }
   // Check which disabled reasons still mean "provisioned"
-  switch (reason as OverageDisabledReason) {
+  switch (reason as string) { // TODO: glm-code cleanup - was OverageDisabledReason
     // Provisioned but credits depleted — still counts as enabled
     case 'out_of_credits':
       return true

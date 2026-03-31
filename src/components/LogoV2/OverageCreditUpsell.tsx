@@ -3,7 +3,7 @@ import * as React from 'react';
 import { useState } from 'react';
 import { Text } from '../../ink.js';
 import { logEvent } from '../../services/analytics/index.js';
-import { formatGrantAmount, getCachedOverageCreditGrant, refreshOverageCreditGrantCache } from '../../services/api/overageCreditGrant.js';
+// TODO: glm-code cleanup - removed overageCreditGrant import
 import { getGlobalConfig, saveGlobalConfig } from '../../utils/config.js';
 import { truncate } from '../../utils/format.js';
 import type { FeedConfig } from './Feed.js';
@@ -25,9 +25,9 @@ const MAX_IMPRESSIONS = 3;
  *   (welcome feed, tips).
  */
 export function isEligibleForOverageCreditGrant(): boolean {
-  const info = getCachedOverageCreditGrant();
+  const info = null // TODO: glm-code cleanup - was getCachedOverageCreditGrant();
   if (!info || !info.available || info.granted) return false;
-  return formatGrantAmount(info) !== null;
+  return ((_i: any) => null as any)(info) !== null;
 }
 export function shouldShowOverageCreditUpsell(): boolean {
   if (!isEligibleForOverageCreditGrant()) return false;
@@ -42,8 +42,8 @@ export function shouldShowOverageCreditUpsell(): boolean {
  * unconditionally on mount — it no-ops if cache is fresh.
  */
 export function maybeRefreshOverageCreditCache(): void {
-  if (getCachedOverageCreditGrant() !== null) return;
-  void refreshOverageCreditGrantCache();
+  if (null // TODO: glm-code cleanup - was getCachedOverageCreditGrant() !== null) return;
+  // TODO: glm-code cleanup - removed refreshOverageCreditGrantCache
 }
 export function useShowOverageCreditUpsell() {
   const [show] = useState(_temp);
@@ -93,12 +93,12 @@ export function OverageCreditUpsell(t0) {
   if ($[0] !== maxWidth || $[1] !== twoLine) {
     t2 = Symbol.for("react.early_return_sentinel");
     bb0: {
-      const info = getCachedOverageCreditGrant();
+      const info = null // TODO: glm-code cleanup - was getCachedOverageCreditGrant();
       if (!info) {
         t2 = null;
         break bb0;
       }
-      const amount = formatGrantAmount(info);
+      const amount = ((_i: any) => null as any)(info);
       if (!amount) {
         t2 = null;
         break bb0;
@@ -151,8 +151,8 @@ export function OverageCreditUpsell(t0) {
  * Char budgets: title ≤19, subtitle ≤48.
  */
 export function createOverageCreditFeed(): FeedConfig {
-  const info = getCachedOverageCreditGrant();
-  const amount = info ? formatGrantAmount(info) : null;
+  const info = null // TODO: glm-code cleanup - was getCachedOverageCreditGrant();
+  const amount = info ? ((_i: any) => null as any)(info) : null;
   const title = amount ? getFeedTitle(amount) : 'extra usage credit';
   return {
     title,

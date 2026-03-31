@@ -8,7 +8,7 @@ import {
   getOriginalCwd,
   getUseCoworkPlugins,
 } from '../../bootstrap/state.js'
-import { getRemoteManagedSettingsSyncFromCache } from '../../services/remoteManagedSettings/syncCacheState.js'
+// TODO: glm-code cleanup - removed remoteManagedSettings/syncCacheState import
 import { uniq } from '../array.js'
 import { logForDebugging } from '../debug.js'
 import { logForDiagnosticsNoPII } from '../diagLogs.js'
@@ -321,8 +321,8 @@ function getSettingsForSourceUncached(
 ): SettingsJson | null {
   // For policySettings: first source wins (remote > HKLM/plist > file > HKCU)
   if (source === 'policySettings') {
-    const remoteSettings = getRemoteManagedSettingsSyncFromCache()
-    if (remoteSettings && Object.keys(remoteSettings).length > 0) {
+    // TODO: glm-code cleanup - removed getRemoteManagedSettingsSyncFromCache()
+    const remoteSettings = {} as Record<string, any> | null
       return remoteSettings
     }
 
@@ -380,7 +380,8 @@ export function getPolicySettingsOrigin():
   | 'hkcu'
   | null {
   // 1. Remote (highest)
-  const remoteSettings = getRemoteManagedSettingsSyncFromCache()
+  // TODO: glm-code cleanup - removed getRemoteManagedSettingsSyncFromCache()
+  const remoteSettings = {} as Record<string, any> | null
   if (remoteSettings && Object.keys(remoteSettings).length > 0) {
     return 'remote'
   }
@@ -679,7 +680,8 @@ function loadSettingsFromDisk(): SettingsWithErrors {
         const policyErrors: ValidationError[] = []
 
         // 1. Remote (highest priority)
-        const remoteSettings = getRemoteManagedSettingsSyncFromCache()
+        // TODO: glm-code cleanup - removed getRemoteManagedSettingsSyncFromCache()
+  const remoteSettings = {} as Record<string, any> | null
         if (remoteSettings && Object.keys(remoteSettings).length > 0) {
           const result = SettingsSchema().safeParse(remoteSettings)
           if (result.success) {

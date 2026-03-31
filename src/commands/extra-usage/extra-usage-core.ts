@@ -1,9 +1,5 @@
-import {
-  checkAdminRequestEligibility,
-  createAdminRequest,
-  getMyAdminRequests,
-} from '../../services/api/adminRequests.js'
-import { invalidateOverageCreditGrantCache } from '../../services/api/overageCreditGrant.js'
+// TODO: glm-code cleanup - removed adminRequests import
+// TODO: glm-code cleanup - removed overageCreditGrant import
 import { type ExtraUsage, fetchUtilization } from '../../services/api/usage.js'
 import { getSubscriptionType } from '../../utils/auth.js'
 import { hasClaudeAiBillingAccess } from '../../utils/billing.js'
@@ -22,7 +18,7 @@ export async function runExtraUsage(): Promise<ExtraUsageResult> {
   // Invalidate only the current org's entry so a follow-up read refetches
   // the granted state. Separate from the visited flag since users may run
   // /extra-usage more than once while iterating on the claim flow.
-  invalidateOverageCreditGrantCache()
+  // TODO: glm-code cleanup - removed invalidateOverageCreditGrantCache()
 
   const subscriptionType = getSubscriptionType()
   const isTeamOrEnterprise =
@@ -49,51 +45,7 @@ export async function runExtraUsage(): Promise<ExtraUsageResult> {
       }
     }
 
-    try {
-      const eligibility = await checkAdminRequestEligibility('limit_increase')
-      if (eligibility?.is_allowed === false) {
-        return {
-          type: 'message',
-          value: 'Please contact your admin to manage extra usage settings.',
-        }
-      }
-    } catch (error) {
-      logError(error as Error)
-      // If eligibility check fails, continue — the create endpoint will enforce if necessary
-    }
-
-    try {
-      const pendingOrDismissedRequests = await getMyAdminRequests(
-        'limit_increase',
-        ['pending', 'dismissed'],
-      )
-      if (pendingOrDismissedRequests && pendingOrDismissedRequests.length > 0) {
-        return {
-          type: 'message',
-          value:
-            'You have already submitted a request for extra usage to your admin.',
-        }
-      }
-    } catch (error) {
-      logError(error as Error)
-      // Fall through to creating a new request below
-    }
-
-    try {
-      await createAdminRequest({
-        request_type: 'limit_increase',
-        details: null,
-      })
-      return {
-        type: 'message',
-        value: extraUsage?.is_enabled
-          ? 'Request sent to your admin to increase extra usage.'
-          : 'Request sent to your admin to enable extra usage.',
-      }
-    } catch (error) {
-      logError(error as Error)
-      // Fall through to generic message below
-    }
+    // TODO: glm-code cleanup - removed admin request flow (checkAdminRequestEligibility, getMyAdminRequests, createAdminRequest)
 
     return {
       type: 'message',
