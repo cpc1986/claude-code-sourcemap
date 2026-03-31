@@ -131,16 +131,9 @@ export const init = memoize(async (): Promise<void> => {
     // Record the first start time
     recordFirstStartTime()
 
-    // Configure global mTLS settings
-    const mtlsStart = Date.now()
-    logForDebugging('[init] configureGlobalMTLS starting')
-    configureGlobalMTLS()
-    logForDiagnosticsNoPII('info', 'init_mtls_configured', {
-      duration_ms: Date.now() - mtlsStart,
-    })
-    logForDebugging('[init] configureGlobalMTLS complete')
+    // [glm-code] mTLS configuration removed - not needed for GLM
 
-    // Configure global HTTP agents (proxy and/or mTLS)
+    // Configure global HTTP agents (proxy)
     const proxyStart = Date.now()
     logForDebugging('[init] configureGlobalAgents starting')
     configureGlobalAgents()
@@ -150,37 +143,9 @@ export const init = memoize(async (): Promise<void> => {
     logForDebugging('[init] configureGlobalAgents complete')
     profileCheckpoint('init_network_configured')
 
-    // Preconnect to the Anthropic API — overlap TCP+TLS handshake
-    // (~100-200ms) with the ~100ms of action-handler work before the API
-    // request. After CA certs + proxy agents are configured so the warmed
-    // connection uses the right transport. Fire-and-forget; skipped for
-    // proxy/mTLS/unix/cloud-provider where the SDK's dispatcher wouldn't
-    // reuse the global pool.
-    preconnectAnthropicApi()
+    // [glm-code] preconnectAnthropicApi removed - not needed for GLM
 
-    // CCR upstreamproxy: start the local CONNECT relay so agent subprocesses
-    // can reach org-configured upstreams with credential injection. Gated on
-    // CLAUDE_CODE_REMOTE + GrowthBook; fail-open on any error. Lazy import so
-    // non-CCR startups don't pay the module load. The getUpstreamProxyEnv
-    // function is registered with subprocessEnv.ts so subprocess spawning can
-    // inject proxy vars without a static import of the upstreamproxy module.
-    if (isEnvTruthy(process.env.CLAUDE_CODE_REMOTE)) {
-      try {
-        const { initUpstreamProxy, getUpstreamProxyEnv } = await import(
-          '../upstreamproxy/upstreamproxy.js'
-        )
-        const { registerUpstreamProxyEnvFn } = await import(
-          '../utils/subprocessEnv.js'
-        )
-        registerUpstreamProxyEnvFn(getUpstreamProxyEnv)
-        await initUpstreamProxy()
-      } catch (err) {
-        logForDebugging(
-          `[init] upstreamproxy init failed: ${err instanceof Error ? err.message : String(err)}; continuing without proxy`,
-          { level: 'warn' },
-        )
-      }
-    }
+    // [glm-code] upstreamproxy removed - not needed for GLM
 
     // Set up git-bash if relevant
     setShellIfWindows()
