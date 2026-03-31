@@ -2,19 +2,11 @@ import type { BetaUsage as Usage } from '@anthropic-ai/sdk/resources/beta/messag
 import type { AnalyticsMetadata_I_VERIFIED_THIS_IS_NOT_CODE_OR_FILEPATHS } from 'src/services/analytics/index.js'
 import { logEvent } from 'src/services/analytics/index.js'
 import { setHasUnknownModelCost } from '../bootstrap/state.js'
-import { isFastModeEnabled } from './fastMode.js'
 import {
-  CLAUDE_3_5_HAIKU_CONFIG,
-  CLAUDE_3_5_V2_SONNET_CONFIG,
-  CLAUDE_3_7_SONNET_CONFIG,
-  CLAUDE_HAIKU_4_5_CONFIG,
-  CLAUDE_OPUS_4_1_CONFIG,
-  CLAUDE_OPUS_4_5_CONFIG,
-  CLAUDE_OPUS_4_6_CONFIG,
-  CLAUDE_OPUS_4_CONFIG,
-  CLAUDE_SONNET_4_5_CONFIG,
-  CLAUDE_SONNET_4_6_CONFIG,
-  CLAUDE_SONNET_4_CONFIG,
+  GLM_5_1_BETA_CONFIG,
+  GLM_4_PLUS_CONFIG,
+  GLM_4_FLASH_CONFIG,
+  GLM_4_LONG_CONFIG,
 } from './model/configs.js'
 import {
   firstPartyNameToCanonical,
@@ -23,7 +15,8 @@ import {
   type ModelShortName,
 } from './model/model.js'
 
-// @see https://platform.claude.com/docs/en/about-claude/pricing
+// GLM model cost definitions (simplified pricing)
+
 export type ModelCosts = {
   inputTokens: number
   outputTokens: number
@@ -32,25 +25,7 @@ export type ModelCosts = {
   webSearchRequests: number
 }
 
-// Standard pricing tier for Sonnet models: $3 input / $15 output per Mtok
-export const COST_TIER_3_15 = {
-  inputTokens: 3,
-  outputTokens: 15,
-  promptCacheWriteTokens: 3.75,
-  promptCacheReadTokens: 0.3,
-  webSearchRequests: 0.01,
-} as const satisfies ModelCosts
-
-// Pricing tier for Opus 4/4.1: $15 input / $75 output per Mtok
-export const COST_TIER_15_75 = {
-  inputTokens: 15,
-  outputTokens: 75,
-  promptCacheWriteTokens: 18.75,
-  promptCacheReadTokens: 1.5,
-  webSearchRequests: 0.01,
-} as const satisfies ModelCosts
-
-// Pricing tier for Opus 4.5: $5 input / $25 output per Mtok
+// GLM-5.1-Beta pricing (Opus-equivalent tier)
 export const COST_TIER_5_25 = {
   inputTokens: 5,
   outputTokens: 25,
@@ -59,70 +34,49 @@ export const COST_TIER_5_25 = {
   webSearchRequests: 0.01,
 } as const satisfies ModelCosts
 
-// Fast mode pricing for Opus 4.6: $30 input / $150 output per Mtok
-export const COST_TIER_30_150 = {
-  inputTokens: 30,
-  outputTokens: 150,
-  promptCacheWriteTokens: 37.5,
-  promptCacheReadTokens: 3,
+// GLM-4-Plus pricing (Sonnet-equivalent tier)
+export const COST_TIER_3_15 = {
+  inputTokens: 3,
+  outputTokens: 15,
+  promptCacheWriteTokens: 3.75,
+  promptCacheReadTokens: 0.3,
   webSearchRequests: 0.01,
 } as const satisfies ModelCosts
 
-// Pricing for Haiku 3.5: $0.80 input / $4 output per Mtok
-export const COST_HAIKU_35 = {
-  inputTokens: 0.8,
-  outputTokens: 4,
-  promptCacheWriteTokens: 1,
-  promptCacheReadTokens: 0.08,
-  webSearchRequests: 0.01,
-} as const satisfies ModelCosts
+// Legacy Opus 4/4.1 pricing tier (maps to GLM-5.1-Beta)
+export const COST_TIER_15_75 = COST_TIER_5_25
 
-// Pricing for Haiku 4.5: $1 input / $5 output per Mtok
+// Legacy fast mode pricing for Opus 4.6 (maps to GLM-5.1-Beta)
+export const COST_TIER_30_150 = COST_TIER_5_25
+
+// GLM-4-Flash pricing (Haiku-equivalent tier)
 export const COST_HAIKU_45 = {
-  inputTokens: 1,
-  outputTokens: 5,
-  promptCacheWriteTokens: 1.25,
-  promptCacheReadTokens: 0.1,
+  inputTokens: 0.5,
+  outputTokens: 2,
+  promptCacheWriteTokens: 0.625,
+  promptCacheReadTokens: 0.05,
   webSearchRequests: 0.01,
 } as const satisfies ModelCosts
 
-const DEFAULT_UNKNOWN_MODEL_COST = COST_TIER_5_25
+// Legacy Haiku 3.5 pricing (maps to GLM-4-Flash)
+export const COST_HAIKU_35 = COST_HAIKU_45
+
+const DEFAULT_UNKNOWN_MODEL_COST = COST_TIER_3_15
 
 /**
- * Get the cost tier for Opus 4.6 based on fast mode.
+ * Get the cost tier for the Opus-equivalent model (GLM-5.1-Beta).
+ * Fast mode is not applicable for GLM models.
  */
-export function getOpus46CostTier(fastMode: boolean): ModelCosts {
-  if (isFastModeEnabled() && fastMode) {
-    return COST_TIER_30_150
-  }
+export function getOpus46CostTier(_fastMode: boolean): ModelCosts {
   return COST_TIER_5_25
 }
 
-// @[MODEL LAUNCH]: Add a pricing entry for the new model below.
-// Costs from https://platform.claude.com/docs/en/about-claude/pricing
-// Web search cost: $10 per 1000 requests = $0.01 per request
+// GLM model costs registry
 export const MODEL_COSTS: Record<ModelShortName, ModelCosts> = {
-  [firstPartyNameToCanonical(CLAUDE_3_5_HAIKU_CONFIG.firstParty)]:
-    COST_HAIKU_35,
-  [firstPartyNameToCanonical(CLAUDE_HAIKU_4_5_CONFIG.firstParty)]:
-    COST_HAIKU_45,
-  [firstPartyNameToCanonical(CLAUDE_3_5_V2_SONNET_CONFIG.firstParty)]:
-    COST_TIER_3_15,
-  [firstPartyNameToCanonical(CLAUDE_3_7_SONNET_CONFIG.firstParty)]:
-    COST_TIER_3_15,
-  [firstPartyNameToCanonical(CLAUDE_SONNET_4_CONFIG.firstParty)]:
-    COST_TIER_3_15,
-  [firstPartyNameToCanonical(CLAUDE_SONNET_4_5_CONFIG.firstParty)]:
-    COST_TIER_3_15,
-  [firstPartyNameToCanonical(CLAUDE_SONNET_4_6_CONFIG.firstParty)]:
-    COST_TIER_3_15,
-  [firstPartyNameToCanonical(CLAUDE_OPUS_4_CONFIG.firstParty)]: COST_TIER_15_75,
-  [firstPartyNameToCanonical(CLAUDE_OPUS_4_1_CONFIG.firstParty)]:
-    COST_TIER_15_75,
-  [firstPartyNameToCanonical(CLAUDE_OPUS_4_5_CONFIG.firstParty)]:
-    COST_TIER_5_25,
-  [firstPartyNameToCanonical(CLAUDE_OPUS_4_6_CONFIG.firstParty)]:
-    COST_TIER_5_25,
+  [firstPartyNameToCanonical(GLM_5_1_BETA_CONFIG.firstParty)]: COST_TIER_5_25,
+  [firstPartyNameToCanonical(GLM_4_PLUS_CONFIG.firstParty)]: COST_TIER_3_15,
+  [firstPartyNameToCanonical(GLM_4_FLASH_CONFIG.firstParty)]: COST_HAIKU_45,
+  [firstPartyNameToCanonical(GLM_4_LONG_CONFIG.firstParty)]: COST_TIER_3_15,
 }
 
 /**
@@ -143,15 +97,6 @@ function tokensToUSDCost(modelCosts: ModelCosts, usage: Usage): number {
 
 export function getModelCosts(model: string, usage: Usage): ModelCosts {
   const shortName = getCanonicalName(model)
-
-  // Check if this is an Opus 4.6 model with fast mode active.
-  if (
-    shortName === firstPartyNameToCanonical(CLAUDE_OPUS_4_6_CONFIG.firstParty)
-  ) {
-    const isFastMode = usage.speed === 'fast'
-    return getOpus46CostTier(isFastMode)
-  }
-
   const costs = MODEL_COSTS[shortName]
   if (!costs) {
     trackUnknownModelCost(model, shortName)
@@ -203,7 +148,6 @@ export function calculateCostFromTokens(
 
 function formatPrice(price: number): string {
   // Format price: integers without decimals, others with 2 decimal places
-  // e.g., 3 -> "$3", 0.8 -> "$0.80", 22.5 -> "$22.50"
   if (Number.isInteger(price)) {
     return `$${price}`
   }

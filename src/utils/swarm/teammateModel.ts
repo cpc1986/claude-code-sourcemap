@@ -1,10 +1,7 @@
-import { CLAUDE_OPUS_4_6_CONFIG } from '../model/configs.js'
-import { getAPIProvider } from '../model/providers.js'
+import { GLM_5_1_BETA_CONFIG } from '../model/configs.js'
 
-// @[MODEL LAUNCH]: Update the fallback model below.
-// When the user has never set teammateDefaultModel in /config, new teammates
-// use Opus 4.6. Must be provider-aware so Bedrock/Vertex/Foundry customers get
-// the correct model ID.
+// In GLM-Code, new teammates default to the Opus-equivalent model (GLM-5.1-Beta).
+// Only firstParty provider is supported, so no provider-aware lookup needed.
 export function getHardcodedTeammateModelFallback(): string {
-  return CLAUDE_OPUS_4_6_CONFIG[getAPIProvider()]
+  return GLM_5_1_BETA_CONFIG.firstParty
 }
