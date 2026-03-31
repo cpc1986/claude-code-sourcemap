@@ -1,0 +1,28 @@
+{
+  "name": "glm-code",
+  "version": "1.0.0",
+  "description": "AI coding assistant powered by GLM models. Uses Claude Code CLI with GLM API backend.",
+  "type": "module",
+  "bin": {
+    "glm-code": "./bin/glm-code.sh"
+  },
+  "scripts": {
+    "start": "./bin/glm-code.sh",
+    "proxy": "node glm-proxy.mjs",
+    "test": "node test-proxy.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "glm",
+    "ai",
+    "coding-assistant",
+    "cli"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}

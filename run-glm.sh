@@ -1,92 +1,72 @@
 #!/bin/bash
-# run-glm.sh - Start GLM proxy and launch Claude Code
+# run-glm.sh - Start GLM proxy and launch Claude Code CLI
 #
 # Usage:
-#   # Set your GLM credentials first:
-#   export GLM_API_KEY="your-glm-api-key"
-#   export GLM_BASE_URL="https://open.bigmodel.cn/api/paas/v4"  # or your custom endpoint
-#
-#   # Then run:
-#   ./run-glm.sh                    # Start interactive Claude Code
-#   ./run-glm.sh -p "hello world"   # One-shot mode
-#   ./run-glm.sh --model glm-5.1    # With model flag
+#   export GLM_API_KEY="your-key"
+#   ./run-glm.sh                    # Interactive mode
+#   ./run-glm.sh -p "hello"         # One-shot mode
 
 set -e
 
-# --- Configuration ---
 PROXY_PORT="${PROXY_PORT:-8976}"
-GLM_MODEL="${GLM_MODEL:-glm-5.1}"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROXY_SCRIPT="$SCRIPT_DIR/glm-proxy.mjs"
 
-# --- Check prerequisites ---
+# --- Prerequisites ---
 if [ -z "$GLM_API_KEY" ]; then
-  echo "Error: GLM_API_KEY environment variable is not set"
-  echo ""
-  echo "Please set it before running:"
-  echo "  export GLM_API_KEY=\"your-glm-api-key\""
-  echo "  export GLM_BASE_URL=\"https://open.bigmodel.cn/api/paas/v4\"  # optional, defaults to ZhipuAI"
+  echo "Error: GLM_API_KEY is not set"
+  echo "  export GLM_API_KEY=\"your-key\""
   exit 1
 fi
 
-# --- Resolve paths ---
-SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-PROXY_SCRIPT="$SCRIPT_DIR/glm-proxy.mjs"
+if ! command -v claude &>/dev/null; then
+  echo "Error: 'claude' CLI not found. Install with:"
+  echo "  npm install -g @anthropic-ai/claude-code"
+  exit 1
+fi
 
 if [ ! -f "$PROXY_SCRIPT" ]; then
   echo "Error: $PROXY_SCRIPT not found"
   exit 1
 fi
 
-# --- Kill any existing proxy on this port ---
+# --- Kill stale proxy ---
 if lsof -ti:$PROXY_PORT >/dev/null 2>&1; then
-  echo "[run-glm] Killing existing proxy on port $PROXY_PORT..."
-  lsof -ti$PROXY_PORT | xargs kill 2>/dev/null || true
+  echo "[glm-code] Killing existing proxy on port $PROXY_PORT..."
+  lsof -ti:$PROXY_PORT | xargs kill 2>/dev/null || true
   sleep 0.5
 fi
 
-# --- Start proxy in background ---
-echo "[run-glm] Starting GLM proxy on port $PROXY_PORT..."
-PROXY_PORT=$PROXY_PORT GLM_MODEL=$GLM_MODEL node "$PROXY_SCRIPT" &
+# --- Start proxy ---
+echo "[glm-code] Starting proxy on :$PROXY_PORT -> ${GLM_BASE_URL:-https://open.bigmodel.cn/api/paas/v4} (${GLM_MODEL:-glm-5.1})"
+GLM_API_KEY=$GLM_API_KEY GLM_BASE_URL=$GLM_BASE_URL GLM_MODEL=$GLM_MODEL PROXY_PORT=$PROXY_PORT node "$PROXY_SCRIPT" &
 PROXY_PID=$!
 
-# Wait for proxy to be ready
-RETRIES=0
-MAX_RETRIES=20
-while ! curl -s "http://localhost:$PROXY_PORT/health" > /dev/null 2>&1; do
-  RETRIES=$((RETRIES + 1))
-  if [ $RETRIES -ge $MAX_RETRIES ]; then
-    echo "Error: Proxy failed to start within $((MAX_RETRIES * 250))ms"
-    kill $PROXY_PID 2>/dev/null || true
-    exit 1
+# Wait for ready
+for i in $(seq 1 20); do
+  if curl -sf "http://localhost:$PROXY_PORT/health" >/dev/null 2>&1; then
+    break
+  fi
+  if [ $i -eq 20 ]; then
+    echo "Error: Proxy failed to start"
+    kill $PROXY_PID 2>/dev/null; exit 1
   fi
   sleep 0.25
 done
 
-echo "[run-glm] Proxy ready (PID: $PROXY_PID)"
-echo "[run-glm] Model: $GLM_MODEL"
-echo "[run-glm] Endpoint: ${GLM_BASE_URL:-https://open.bigmodel.cn/api/paas/v4}"
+echo "[glm-code] Proxy ready (PID: $PROXY_PID)"
 echo ""
 
-# --- Set Claude Code environment variables ---
-export ANTHROPIC_BASE_URL="http://localhost:$PROXY_PORT"
-export ANTHROPIC_API_KEY="sk-glm-proxy-placeholder"
-
-# Disable features not supported by GLM
-export DISABLE_PROMPT_CACHING=1
-export CLAUDE_CODE_DISABLE_THINKING=1
-export CLAUDE_CODE_MAX_OUTPUT_TOKENS=4096
-
-# --- Launch Claude Code ---
+# --- Cleanup on exit ---
 cleanup() {
-  echo ""
-  echo "[run-glm] Stopping proxy (PID: $PROXY_PID)..."
-  kill $PROXY_PID 2>/dev/null || true
-  wait $PROXY_PID 2>/dev/null || true
-  echo "[run-glm] Done."
+  kill $PROXY_PID 2>/dev/null; wait $PROXY_PID 2>/dev/null
+  echo "[glm-code] Stopped."
 }
 trap cleanup EXIT INT TERM
 
-echo "[run-glm] Launching Claude Code..."
-echo "-----------------------------------"
-
-# Execute claude with all arguments passed through
+# --- Launch Claude Code ---
+ANTHROPIC_BASE_URL="http://localhost:$PROXY_PORT" \
+ANTHROPIC_API_KEY="sk-glm-code" \
+DISABLE_PROMPT_CACHING=1 \
+CLAUDE_CODE_DISABLE_THINKING=1 \
 claude "$@"

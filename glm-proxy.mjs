@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * GLM Proxy - Anthropic API to OpenAI-compatible API adapter
+ * GLM Code - Protocol Adapter
  *
  * Translates between Anthropic Messages API format and OpenAI Chat Completions format.
- * This allows Claude Code CLI to use GLM models (glm-5.1) via OpenAI-compatible endpoints.
+ * Allows Claude Code CLI to use GLM models via OpenAI-compatible endpoints.
  *
  * Usage:
- *   GLM_API_KEY=your-key GLM_BASE_URL=https://open.bigmodel.cn/api/paas/v4 node glm-proxy.mjs
+ *   GLM_API_KEY=your-key node glm-proxy.mjs
  *
  * Environment variables:
  *   GLM_API_KEY   - GLM API key (required)
